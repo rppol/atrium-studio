@@ -202,3 +202,5 @@ code { font: 11px var(--mono); background: var(--panel-2); padding: 1px 4px; bor
   main { grid-template-columns: 1fr; grid-template-rows: 58vh 1fr; }
   #panel { border-left: none; border-top: 1px solid var(--line); }
 }
+
+#loading[hidden] { display: none; }

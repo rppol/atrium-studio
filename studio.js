@@ -325,7 +325,7 @@ async function applySwap(slotId, pick) {
  */
 const BUNDLE = window.__STATIC_BUNDLE ?? null;
 const STATIC = !!BUNDLE;
-const key = (u, r, s) => `${u}|${r}|${(s ?? []).join(',')}`;
+const planKey = (u, r, s) => `${u}|${r}|${(s ?? []).join(',')}`;
 
 async function api(path, body) {
   if (STATIC) return staticApi(path, body);
@@ -343,14 +343,14 @@ function staticApi(path, body) {
     return BUNDLE.candidates[cat] ?? { category: cat, count: 0, items: [] };
   }
   if (path === '/plan/auto') {
-    const plan = BUNDLE.plans[key(body.unit, body.room, body.style)];
+    const plan = BUNDLE.plans[planKey(body.unit, body.room, body.style)];
     if (!plan) throw new Error(`This build has no precomputed plan for ${body.room}.`);
     return structuredClone(plan);
   }
   if (path === '/plan/swap') {
     // Look up by full context. A verdict is a property of the arrangement, not
     // of the item on its own.
-    const ctx = key(body.unit, body.room, state.style);
+    const ctx = planKey(body.unit, body.room, state.style);
     const swapped = body.placements.find((p) => BUNDLE.swaps[`${ctx}|${p.slot_id}|${p.asin}`]);
     const hit = swapped && BUNDLE.swaps[`${ctx}|${swapped.slot_id}|${swapped.asin}`];
     if (!hit) {
