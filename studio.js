@@ -1,4 +1,4 @@
-/* eazli studio.
+/* atrium studio.
  *
  * The browser draws and drags. It never decides. Every arrangement — after a
  * plan, a swap, or a drag — is posted to /plan/swap and the verdict comes back
